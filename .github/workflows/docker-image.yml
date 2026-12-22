@@ -22,15 +22,19 @@ jobs:
         include:
           - dockerfile: ./docker/Dockerfile
             tag: latest
+            rocm_targets: ''
             extras: ''
           - dockerfile: ./docker/Dockerfile
             tag: latest-extras
+            rocm_targets: ''
             extras: '1'
           - dockerfile: ./docker/Dockerfile.cu13
             tag: cu13
+            rocm_targets: ''
             extras: ''
           - dockerfile: ./docker/Dockerfile.rocm
-            tag: latest-rocm
+            tag: latest-rocm-gfx1201
+            rocm_targets: gfx1201
             extras: ''
     steps:
       - uses: actions/checkout@v4
@@ -65,6 +69,7 @@ jobs:
           push: true
           build-args: |
             EXTRAS=${{ matrix.extras }}
+            ROCM_TARGETS=${{ matrix.rocm_targets }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ steps.image.outputs.name }}:buildcache-${{ matrix.tag }}
