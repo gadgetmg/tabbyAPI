@@ -29,6 +29,9 @@ jobs:
           - dockerfile: ./docker/Dockerfile.cu13
             tag: cu13
             extras: ''
+          - dockerfile: ./docker/Dockerfile.rocm
+            tag: latest-rocm
+            extras: ''
     steps:
       - uses: actions/checkout@v4
 
