@@ -33,7 +33,7 @@ jobs:
             rocm_targets: ''
             extras: ''
           - dockerfile: ./docker/Dockerfile.rocm
-            tag: latest-rocm-gfx1201
+            tag: latest-rocm
             rocm_targets: gfx1201
             extras: ''
     steps:
